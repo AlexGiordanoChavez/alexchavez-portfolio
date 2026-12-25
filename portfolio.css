@@ -188,7 +188,6 @@ footer.meta a{ text-decoration:underline; text-underline-offset:0.2em; }
 .build-note{ margin-top:1.8rem; }
 .build-note a{ color:var(--ink); text-decoration:underline; text-decoration-color:var(--red-ink); text-decoration-thickness:2px; text-underline-offset:0.2em; }
 .spec-row .label{ padding-top:0.3rem; }
-.lead{ font-family:var(--serif); font-style:italic; font-size:1.45rem; line-height:1.35; margin:0; max-width:34ch; text-wrap:balance; }
 .wins{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0.55rem; }
 .wins li{ font-size:1.05rem; line-height:1.45; }
 .wins b{ font-family:var(--display); font-weight:800; color:var(--red-ink); font-variant-numeric:tabular-nums; margin-right:0.35rem; }
