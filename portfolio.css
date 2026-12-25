@@ -100,7 +100,8 @@ section[id]{ scroll-margin-top:4.4rem; }
 .hero-offers .arr{ color:var(--red-ink); font-weight:800; transition:transform 200ms var(--ease-out); }
 [id^="build-"]{ scroll-margin-top:5.5rem; }
 .hero-cta{ margin-top:auto; max-width:38rem; border-top:1px solid var(--ink); padding-top:1.4rem; }
-.cta-ask{ font-family:var(--display); font-weight:800; font-size:clamp(1.3rem,1.8vw,1.65rem); letter-spacing:-0.025em; line-height:1.15; margin:0 0 1.1rem; }
+.film-more{ font-weight:inherit; }
+.cta-ask{ text-wrap:balance; font-family:var(--display); font-weight:800; font-size:clamp(1.3rem,1.8vw,1.65rem); letter-spacing:-0.025em; line-height:1.15; margin:0 0 1.1rem; }
 .cta-row{ display:flex; flex-wrap:wrap; align-items:center; gap:0.9rem 1.5rem; }
 .cta-email{
   display:inline-flex; align-items:center; gap:0.7rem; background:var(--ink); color:var(--paper);
@@ -122,9 +123,10 @@ section[id]{ scroll-margin-top:4.4rem; }
 /* The hero fits the first screen: top bar (~4rem) + this section's own top/bottom padding. */
 #top{ padding-top:2rem; padding-bottom:3.5rem; }
 .hero{ min-height:max(36rem, min(calc(100vh - 9.6rem), 58rem)); min-height:max(36rem, min(calc(100svh - 9.6rem), 58rem)); }
-.photo-wrap{ position:relative; padding-top:4.8rem; align-self:stretch; display:flex; flex-direction:column; }
-.photo-wrap .shot{ position:relative; flex:1; min-height:0; background:var(--paper-2); } /* tone shown while the photo loads */
-.photo-wrap img{ width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+.photo-wrap{ position:relative; padding-top:4.8rem; align-self:stretch; display:flex; flex-direction:column; container-type:inline-size; }
+/* 130cqw: never crop narrower than this, or Cal drops out of the frame */
+.photo-wrap .shot{ position:relative; flex:1; min-height:0; max-height:130cqw; background:var(--paper-2); } /* tone shown while the photo loads */
+.photo-wrap img{ width:100%; height:100%; object-fit:cover; object-position:40.5% 40%; } /* 40.5% keeps Cal at the same relative spot at any crop, so the arrow stays on him */
 .badge{ position:absolute; bottom:-2.2rem; right:-2.2rem; width:6.8rem; height:6.8rem; }
 
 /* hand-written annotation pointing at Cal */
@@ -138,11 +140,13 @@ section[id]{ scroll-margin-top:4.4rem; }
   flex:none; width:2.4rem; height:2.4rem; border:2px solid var(--red); border-radius:0.55rem;
   display:grid; place-items:center; font-family:var(--display); font-weight:800; font-size:1.4rem; color:var(--red); transform:rotate(-6deg);
 }
-.note svg{ position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; }
-.note path{ fill:none; stroke:var(--red); stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke;
-  stroke-dasharray:1; stroke-dashoffset:0; transition:stroke-dashoffset 700ms var(--ease-out) 900ms; }
-.js .note path{ stroke-dashoffset:1; }
-.js .on .note path{ stroke-dashoffset:0; }
+.arrow{ position:absolute; left:36%; top:-0.3rem; width:3.6rem; height:calc(14% + 0.3rem); pointer-events:none; transition:opacity 500ms ease 1000ms; }
+.arrow svg{ position:absolute; overflow:visible; fill:none; stroke:var(--red); stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; }
+.arrow .shaft{ inset:0; width:100%; height:100%; stroke-dasharray:18 12; }
+.arrow .shaft path{ vector-effect:non-scaling-stroke; }
+.arrow .tip{ left:0; bottom:0; width:1.2rem; height:1.2rem; }
+.js .arrow{ opacity:0; }
+.js .on .arrow{ opacity:1; }
 .note-label{ transition:opacity 400ms ease 800ms; }
 .js .note-label{ opacity:0; }
 .js .on .note-label{ opacity:1; }
@@ -341,7 +345,7 @@ footer.meta{ margin:0; padding:1.5rem var(--gutter); }
   .js .circled path{ stroke-dashoffset:0; transition:none; }
   .badge svg{ animation:none; }
   .press:active{ transform:none; }
-  .js .note path{ stroke-dashoffset:0; transition:none; }
+  .js .arrow{ opacity:1; transition:none; }
   .js .note-label{ opacity:1; transition:none; }
   .js .vname{ opacity:1; transition:none; }
   .js .underlined path{ stroke-dashoffset:0; transition:none; }
@@ -350,6 +354,16 @@ footer.meta{ margin:0; padding:1.5rem var(--gutter); }
 }
 
 /* ---------- small screens ---------- */
+/* ---------- medium windows: tablets, half-screen browser ---------- */
+@media (min-width:821px) and (max-width:1180px){
+  .hero{ grid-template-columns:1fr 1fr; grid-template-rows:1fr auto; min-height:0; }
+  .hero-text{ grid-row:1 / span 2; }
+  .badge{ right:-1.2rem; }
+  .film .play{ width:2.6rem; height:2.6rem; }
+  .film-more{ display:none; }
+  .vname{ grid-column:2; grid-row:2; writing-mode:horizontal-tb; font-size:13.4vw; margin-top:1.2rem; }
+}
+
 @media (max-width:820px){
   .hero{ grid-template-columns:1fr; }
   .vname{ writing-mode:horizontal-tb; transform:none; order:3; justify-self:start; font-size:clamp(3.4rem,17vw,6rem); margin-top:1.4rem; }
@@ -357,6 +371,7 @@ footer.meta{ margin:0; padding:1.5rem var(--gutter); }
   .hero-cta{ margin-top:0; }
   .hero{ min-height:0; }
   .photo-wrap{ display:block; }
+  .photo-wrap .shot{ max-height:none; }
   .photo-wrap img{ height:auto; aspect-ratio:1/1; }
   .topbar nav{ display:none; }
   .topbar .lk{ display:none; }
@@ -373,3 +388,4 @@ footer.meta{ margin:0; padding:1.5rem var(--gutter); }
   .row p,.row .tag{ grid-column:2; justify-self:start; text-align:left; }
   .meta nav{ display:none; }
 }
+@media (max-width:520px){ .film-more{ display:none; } }
