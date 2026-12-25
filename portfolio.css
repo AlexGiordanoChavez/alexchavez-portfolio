@@ -98,7 +98,7 @@ section[id]{ scroll-margin-top:4.4rem; }
   color:var(--ink); text-decoration:none; transition:color 150ms ease;
 }
 .hero-offers .arr{ color:var(--red-ink); font-weight:800; transition:transform 200ms var(--ease-out); }
-[id^="build-"]{ scroll-margin-top:5.5rem; }
+[id^="build-"], .row[id]{ scroll-margin-top:5.5rem; }
 .hero-cta{ margin-top:auto; max-width:38rem; border-top:1px solid var(--ink); padding-top:1.4rem; }
 .film-more{ font-weight:inherit; }
 .cta-ask{ text-wrap:balance; font-family:var(--display); font-weight:800; font-size:clamp(1.3rem,1.8vw,1.65rem); letter-spacing:-0.025em; line-height:1.15; margin:0 0 1.1rem; }
