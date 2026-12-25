@@ -79,10 +79,10 @@ section[id]{ scroll-margin-top:4.4rem; }
   line-height:1.02; letter-spacing:-0.035em; margin:0 0 2rem; text-wrap:balance;
 }
 .circled{ position:relative; white-space:nowrap; }
-.circled svg{ position:absolute; left:-8%; top:-22%; width:116%; height:144%; overflow:visible; pointer-events:none; }
+.circled svg{ position:absolute; left:-7%; top:-14%; width:114%; height:134%; overflow:visible; pointer-events:none; }
 .circled path{ fill:none; stroke:var(--red); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;
-  stroke-dasharray:640; stroke-dashoffset:0; transition:stroke-dashoffset 900ms var(--ease-out) 450ms; }
-.js .circled path{ stroke-dashoffset:640; }
+  vector-effect:non-scaling-stroke; stroke-dasharray:2400; stroke-dashoffset:0; transition:stroke-dashoffset 900ms var(--ease-out) 450ms; }
+.js .circled path{ stroke-dashoffset:2400; }
 .js .on .circled path{ stroke-dashoffset:0; }
 .links{ display:flex; gap:1.6rem; flex-wrap:wrap; margin-top:2rem; font-family:var(--display); font-weight:600; font-size:0.95rem; }
 
